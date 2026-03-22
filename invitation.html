@@ -1,0 +1,2036 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wedding Invitation | Venkat & Jahnavi</title>
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Cormorant+Garamond:wght@300;400;500;600&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <!-- GSAP -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    
+    <style>
+        /* ============================================
+           CSS RESET & BASE
+           ============================================ */
+        *, *::before, *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        html {
+            scroll-behavior: smooth;
+            font-size: 16px;
+        }
+        
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background: #0a0a0a;
+            color: #fff;
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+        
+        /* ============================================
+           CUSTOM CURSOR
+           ============================================ */
+        .cursor {
+            width: 20px;
+            height: 20px;
+            border: 2px solid rgba(212, 175, 55, 0.8);
+            border-radius: 50%;
+            position: fixed;
+            pointer-events: none;
+            z-index: 9999;
+            transition: transform 0.1s ease;
+            mix-blend-mode: difference;
+        }
+        
+        .cursor-dot {
+            width: 5px;
+            height: 5px;
+            background: #d4af37;
+            border-radius: 50%;
+            position: fixed;
+            pointer-events: none;
+            z-index: 9999;
+        }
+        
+        /* ============================================
+           SCROLL PROGRESS
+           ============================================ */
+        .progress-bar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 3px;
+            background: linear-gradient(90deg, #d4af37, #8b0000);
+            width: 0%;
+            z-index: 9999;
+        }
+        
+        /* ============================================
+           NAVIGATION
+           ============================================ */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            padding: 30px 60px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            mix-blend-mode: difference;
+        }
+        
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: #fff;
+            letter-spacing: 2px;
+        }
+        
+        .nav-links {
+            display: flex;
+            gap: 40px;
+            list-style: none;
+        }
+        
+        .nav-links a {
+            color: #fff;
+            text-decoration: none;
+            font-size: 0.85rem;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            position: relative;
+            padding-bottom: 5px;
+        }
+        
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 1px;
+            background: #d4af37;
+            transition: width 0.3s ease;
+        }
+        
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+        
+        /* ============================================
+           HERO SECTION - CINEMATIC BANNER (Fixed behind)
+           ============================================ */
+        .hero {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1;
+            overflow: hidden;
+        }
+        
+        /* Spacer to account for fixed hero */
+        .hero-spacer {
+            height: 100vh;
+        }
+        
+        .hero-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('assets/images/banner.JPG') center center / cover no-repeat;
+            filter: brightness(0.4) saturate(1.2);
+        }
+        
+        .hero-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to bottom, 
+                rgba(0,0,0,0.6) 0%, 
+                rgba(0,0,0,0.3) 40%, 
+                rgba(0,0,0,0.3) 60%, 
+                rgba(0,0,0,0.7) 100%);
+        }
+        
+        .hero-content {
+            position: relative;
+            z-index: 10;
+            text-align: center;
+            padding: 0 20px;
+        }
+        
+        .hero-subtitle {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.4rem;
+            letter-spacing: 8px;
+            text-transform: uppercase;
+            color: #fff;
+            text-shadow: 0 0 20px rgba(212, 175, 55, 0.8), 2px 2px 4px rgba(0,0,0,0.8);
+            margin-bottom: 30px;
+            opacity: 0;
+        }
+        
+        /* Hero Names - Gold & Red Gradient */
+        .hero-names {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 25px;
+            flex-wrap: wrap;
+            margin-bottom: 30px;
+        }
+        
+        .hero-names .name {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2.5rem, 8vw, 5rem);
+            font-weight: 700;
+            color: #fff;
+            text-shadow: 
+                0 0 20px rgba(212, 175, 55, 0.8),
+                0 0 40px rgba(212, 175, 55, 0.6),
+                0 0 60px rgba(139, 0, 0, 0.4),
+                2px 2px 4px rgba(0,0,0,0.8);
+            letter-spacing: 3px;
+            opacity: 0;
+            transform: translateY(50px);
+        }
+        
+        @keyframes goldRedShimmer {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        
+        .hero-names .name-ampersand {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(2rem, 5vw, 3.5rem);
+            color: #d4af37;
+            text-shadow: 
+                0 0 15px rgba(212, 175, 55, 0.8),
+                0 0 30px rgba(212, 175, 55, 0.5);
+            opacity: 0;
+            transform: scale(0) rotate(-10deg);
+        }
+        
+        .hero-date {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1.2rem;
+            letter-spacing: 6px;
+            margin-top: 20px;
+            color: #fff;
+            text-shadow: 0 0 15px rgba(212, 175, 55, 0.8), 2px 2px 4px rgba(0,0,0,0.8);
+            padding: 15px 30px;
+            border: 2px solid rgba(212, 175, 55, 0.5);
+            border-radius: 30px;
+            background: rgba(0,0,0,0.3);
+        }
+        
+        /* ============================================
+           HERO CONTENT - Visible (revealed by parallax)
+           ============================================ */
+        .hero-subtitle {
+            opacity: 1;
+        }
+        
+        .hero-names .name {
+            opacity: 1;
+            transform: none;
+        }
+        
+        .hero-names .name-ampersand {
+            opacity: 1;
+            transform: none;
+        }
+        
+        .hero-date {
+            opacity: 1;
+            transform: none;
+        }
+        
+        .scroll-indicator {
+            opacity: 1;
+        }
+        
+        @media (max-width: 768px) {
+            .hero {
+                min-height: 100vh;
+            }
+            .hero-subtitle {
+                font-size: 1rem;
+                letter-spacing: 4px;
+            }
+            .hero-names {
+                gap: 10px;
+                flex-direction: column;
+            }
+            .hero-names .name {
+                font-size: clamp(2rem, 10vw, 3rem);
+            }
+            .hero-names .name-ampersand {
+                font-size: clamp(1.5rem, 6vw, 2rem);
+            }
+            .hero-date {
+                font-size: 0.9rem;
+                letter-spacing: 3px;
+                padding: 10px 20px;
+            }
+        }
+        
+        .scroll-indicator {
+            position: absolute;
+            bottom: 40px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+            opacity: 0;
+        }
+        
+        .scroll-indicator span {
+            font-size: 0.7rem;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+        }
+        
+        .scroll-line {
+            width: 1px;
+            height: 60px;
+            background: linear-gradient(to bottom, #d4af37, transparent);
+            animation: scrollPulse 2s ease-in-out infinite;
+        }
+        
+        @keyframes scrollPulse {
+            0%, 100% { transform: scaleY(1); opacity: 1; }
+            50% { transform: scaleY(0.5); opacity: 0.5; }
+        }
+        
+        /* Floating elements */
+        .floating-element {
+            position: absolute;
+            width: 300px;
+            height: 300px;
+            border-radius: 50%;
+            filter: blur(100px);
+            opacity: 0.3;
+        }
+        
+        .float-1 {
+            background: #d4af37;
+            top: 20%;
+            left: 10%;
+        }
+        
+        .float-2 {
+            background: #8b0000;
+            bottom: 20%;
+            right: 10%;
+        }
+        
+        /* ============================================
+           GANESH SECTION - Covers hero completely
+           ============================================ */
+        .ganesh-section {
+            position: relative;
+            z-index: 100;
+            background: #0a0a0a;
+            min-height: 100vh;
+        }
+        
+        /* ============================================
+           SECTION STYLES
+           ============================================ */
+        section {
+            padding: 150px 60px;
+            position: relative;
+            z-index: 100;
+            background: #0a0a0a;
+        }
+        
+        .hero {
+            z-index: 1 !important;
+            background: transparent !important;
+        }
+        
+        .section-label {
+            font-size: 0.75rem;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            color: #d4af37;
+            margin-bottom: 20px;
+            opacity: 0;
+        }
+        
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2.5rem, 6vw, 5rem);
+            font-weight: 400;
+            line-height: 1.2;
+            margin-bottom: 40px;
+        }
+        
+        .section-title .word {
+            display: inline-block;
+            overflow: hidden;
+        }
+        
+        .section-title .word span {
+            display: inline-block;
+            transform: translateY(100%);
+        }
+        
+        /* ============================================
+           COUPLE SECTION - Compact Side by Side
+           ============================================ */
+        .couple-section {
+            min-height: auto;
+            padding: 100px 40px;
+            background: #0f0f0f;
+        }
+        
+        .couple-grid {
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            gap: 60px;
+            max-width: 900px;
+            margin: 0 auto;
+            flex-wrap: wrap;
+        }
+        
+        .couple-card {
+            position: relative;
+            opacity: 0;
+            transform: translateY(60px);
+            text-align: center;
+            flex: 1;
+            min-width: 280px;
+            max-width: 350px;
+        }
+        
+        .couple-image {
+            position: relative;
+            overflow: hidden;
+            aspect-ratio: 1;
+            border-radius: 50%;
+            margin: 0 auto 25px;
+            width: 200px;
+            height: 200px;
+            border: 4px solid transparent;
+            background: linear-gradient(#0f0f0f, #0f0f0f) padding-box,
+                        linear-gradient(135deg, #d4af37, #8b0000) border-box;
+        }
+        
+        .couple-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transform: scale(1.1);
+            transition: transform 0.6s ease;
+        }
+        
+        .couple-card:hover .couple-image img {
+            transform: scale(1.2);
+        }
+        
+        .couple-image-reveal {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #d4af37, #8b0000);
+            z-index: 2;
+            border-radius: 50%;
+        }
+        
+        .couple-name {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            margin-bottom: 8px;
+            background: linear-gradient(135deg, #d4af37, #fff, #d4af37);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .couple-parents {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 0.9rem;
+            color: #888;
+            margin-top: 10px;
+            line-height: 1.5;
+            font-style: italic;
+        }
+        
+        .couple-role {
+            font-size: 0.75rem;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: #8b0000;
+        }
+        
+        @media (max-width: 768px) {
+            .couple-grid {
+                gap: 40px;
+            }
+            .couple-card {
+                min-width: 200px;
+            }
+            .couple-image {
+                width: 150px;
+                height: 150px;
+            }
+            .couple-name {
+                font-size: 1.2rem;
+            }
+        }
+        
+        /* ============================================
+           EVENT TIMELINE SECTION
+           ============================================ */
+        .events-section {
+            background: linear-gradient(180deg, #0a0a0a 0%, #0f0808 100%);
+            padding: 100px 40px;
+        }
+        
+        .events-timeline {
+            display: flex;
+            flex-direction: column;
+            gap: 0;
+            max-width: 800px;
+            margin: 60px auto 0;
+            position: relative;
+        }
+        
+        .events-timeline::before {
+            content: '';
+            position: absolute;
+            left: 50px;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: linear-gradient(to bottom, #d4af37, #8b0000, #d4af37);
+        }
+        
+        .event-card {
+            display: flex;
+            align-items: flex-start;
+            gap: 30px;
+            padding: 40px 0;
+            position: relative;
+            opacity: 0;
+            transform: translateX(-50px);
+        }
+        
+        .event-card[data-event="haldi"] { --event-color: #f4d03f; }
+        .event-card[data-event="wedding"] { --event-color: #e74c3c; }
+        .event-card[data-event="vratham"] { --event-color: #d4af37; }
+        
+        .event-number {
+            width: 100px;
+            min-width: 100px;
+            font-family: 'Playfair Display', serif;
+            font-size: 3rem;
+            font-weight: 700;
+            color: var(--event-color, #d4af37);
+            text-shadow: 0 0 30px var(--event-color, rgba(212, 175, 55, 0.5));
+            position: relative;
+        }
+        
+        .event-number::after {
+            content: '';
+            position: absolute;
+            right: -16px;
+            top: 50%;
+            width: 12px;
+            height: 12px;
+            background: var(--event-color, #d4af37);
+            border-radius: 50%;
+            transform: translateY(-50%);
+            box-shadow: 0 0 20px var(--event-color, #d4af37);
+            animation: pulse 2s ease-in-out infinite;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { transform: translateY(-50%) scale(1); opacity: 1; }
+            50% { transform: translateY(-50%) scale(1.3); opacity: 0.7; }
+        }
+        
+        .event-content {
+            flex: 1;
+            background: linear-gradient(135deg, rgba(26,26,26,0.9) 0%, rgba(15,15,15,0.9) 100%);
+            padding: 30px;
+            border-radius: 15px;
+            border: 1px solid rgba(212, 175, 55, 0.2);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .event-content::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 4px;
+            height: 100%;
+            background: var(--event-color, linear-gradient(to bottom, #d4af37, #8b0000));
+        }
+        
+        .event-name {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.6rem;
+            margin-bottom: 10px;
+            color: #fff;
+        }
+        
+        .event-date {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1.1rem;
+            color: var(--event-color, #d4af37);
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+        
+        .event-time {
+            font-size: 0.9rem;
+            color: #888;
+            margin-bottom: 10px;
+        }
+        
+        .event-venue {
+            font-size: 0.85rem;
+            color: #666;
+            line-height: 1.6;
+        }
+        
+        .event-decoration {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            width: 60px;
+            height: 60px;
+            background: radial-gradient(circle, var(--event-color, rgba(212,175,55,0.1)) 0%, transparent 70%);
+            border-radius: 50%;
+            opacity: 0.3;
+        }
+        
+        @media (max-width: 768px) {
+            .events-timeline::before {
+                left: 20px;
+            }
+            .event-card {
+                flex-direction: column;
+                padding-left: 50px;
+            }
+            .event-number {
+                font-size: 2rem;
+                width: auto;
+                min-width: auto;
+            }
+            .event-number::after {
+                left: -36px;
+                right: auto;
+            }
+            .event-content {
+                padding: 20px;
+            }
+            .event-name {
+                font-size: 1.3rem;
+            }
+        }
+        
+        .old-event-date {
+            font-size: 1rem;
+            color: #d4af37;
+            margin-bottom: 10px;
+        }
+        
+        .event-venue {
+            font-size: 0.9rem;
+            color: #888;
+            line-height: 1.8;
+        }
+        
+        /* ============================================
+           CALENDAR SECTION
+           ============================================ */
+        .calendar-section {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, #1a0a0a 0%, #0a0a0a 50%, #0a0a1a 100%);
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            padding: 100px 20px;
+        }
+        
+        /* Floating Balloons */
+        .balloons-container {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            overflow: hidden;
+        }
+        
+        .balloon {
+            position: absolute;
+            font-size: 3rem;
+            opacity: 0;
+            animation: floatUp 8s ease-in-out infinite;
+        }
+        
+        .balloon-1 { left: 5%; animation-delay: 0s; }
+        .balloon-2 { left: 20%; animation-delay: 1.5s; }
+        .balloon-3 { left: 40%; animation-delay: 0.8s; }
+        .balloon-4 { left: 60%; animation-delay: 2s; }
+        .balloon-5 { left: 75%; animation-delay: 0.5s; }
+        .balloon-6 { left: 90%; animation-delay: 1.2s; }
+        
+        @keyframes floatUp {
+            0% {
+                transform: translateY(100vh) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 0.8;
+            }
+            90% {
+                opacity: 0.8;
+            }
+            100% {
+                transform: translateY(-100px) rotate(15deg);
+                opacity: 0;
+            }
+        }
+        
+        /* Calendar Wrapper - Compact */
+        .calendar-wrapper {
+            margin-top: 30px;
+            perspective: 1000px;
+            position: relative;
+        }
+        
+        /* Traveling Flower */
+        .traveling-flower {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            font-size: 2rem;
+            z-index: 1000;
+            pointer-events: none;
+            opacity: 0;
+            transform: translate(-50%, -50%);
+            filter: drop-shadow(0 0 10px rgba(212, 175, 55, 0.8));
+        }
+        
+        .calendar {
+            background: linear-gradient(145deg, #1a1a1a 0%, #0d0d0d 100%);
+            border: 2px solid rgba(212, 175, 55, 0.3);
+            border-radius: 15px;
+            padding: 20px;
+            max-width: 320px;
+            margin: 0 auto;
+            box-shadow: 
+                0 10px 30px rgba(0, 0, 0, 0.4),
+                0 0 20px rgba(212, 175, 55, 0.1);
+            opacity: 0;
+        }
+        
+        .calendar-header {
+            display: flex;
+            justify-content: center;
+            align-items: baseline;
+            gap: 10px;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+        }
+        
+        .calendar-month {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            color: #d4af37;
+            font-weight: 600;
+        }
+        
+        .calendar-year {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1rem;
+            color: #888;
+        }
+        
+        .calendar-days-header {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 2px;
+            margin-bottom: 8px;
+        }
+        
+        .calendar-days-header span {
+            font-size: 0.6rem;
+            color: #666;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            padding: 5px 2px;
+            text-align: center;
+        }
+        
+        .calendar-grid {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 2px;
+        }
+        
+        .calendar-grid .empty {
+            padding: 8px;
+        }
+        
+        .calendar-grid .day {
+            padding: 6px 4px;
+            font-size: 0.75rem;
+            color: #666;
+            border-radius: 4px;
+            text-align: center;
+        }
+        
+        /* Special Day - April 1st */
+        .calendar-grid .special-day {
+            position: relative;
+            background: linear-gradient(135deg, #d4af37 0%, #8b0000 100%);
+            color: #fff;
+            font-weight: 700;
+            font-size: 0.9rem;
+            border-radius: 50%;
+            width: 35px;
+            height: 35px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto;
+            box-shadow: 0 0 10px rgba(212, 175, 55, 0.3);
+        }
+        
+        .special-day.shine {
+            animation: shineEffect 1s ease-out forwards;
+        }
+        
+        @keyframes shineEffect {
+            0% {
+                box-shadow: 0 0 10px rgba(212, 175, 55, 0.3);
+            }
+            50% {
+                box-shadow: 
+                    0 0 30px rgba(212, 175, 55, 1),
+                    0 0 60px rgba(212, 175, 55, 0.8),
+                    0 0 90px rgba(139, 0, 0, 0.6);
+                transform: scale(1.3);
+            }
+            100% {
+                box-shadow: 
+                    0 0 20px rgba(212, 175, 55, 0.6),
+                    0 0 40px rgba(139, 0, 0, 0.4);
+                transform: scale(1);
+            }
+        }
+        
+        @keyframes pulseGlow {
+            0%, 100% {
+                box-shadow: 
+                    0 0 15px rgba(212, 175, 55, 0.4),
+                    0 0 30px rgba(139, 0, 0, 0.2);
+            }
+            50% {
+                box-shadow: 
+                    0 0 30px rgba(212, 175, 55, 0.8),
+                    0 0 60px rgba(139, 0, 0, 0.5);
+            }
+        }
+        
+        .calendar-footer {
+            margin-top: 15px;
+            padding-top: 10px;
+            border-top: 1px solid rgba(212, 175, 55, 0.2);
+            text-align: center;
+        }
+        
+        .wedding-text {
+            display: block;
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1rem;
+            color: #d4af37;
+            letter-spacing: 2px;
+        }
+        
+        @media (max-width: 768px) {
+            .calendar {
+                max-width: 280px;
+                padding: 15px;
+            }
+            
+            .calendar-month {
+                font-size: 1.2rem;
+            }
+            
+            .calendar-grid .special-day {
+                width: 30px;
+                height: 30px;
+                font-size: 0.8rem;
+            }
+            
+            .balloon {
+                font-size: 1.5rem;
+            }
+        }
+        
+        /* ============================================
+           GALLERY SECTION
+           ============================================ */
+        .gallery-section {
+            background: #0f0f0f;
+            padding: 150px 0;
+        }
+        
+        .gallery-header {
+            text-align: center;
+            padding: 0 60px;
+            margin-bottom: 80px;
+        }
+        
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+            padding: 0 60px;
+        }
+        
+        .gallery-item {
+            position: relative;
+            overflow: hidden;
+            aspect-ratio: 1;
+            opacity: 0;
+            transform: scale(0.9);
+        }
+        
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s ease;
+        }
+        
+        .gallery-item:hover img {
+            transform: scale(1.1);
+        }
+        
+        .gallery-item::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to bottom, transparent 50%, rgba(0,0,0,0.8) 100%);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+        
+        .gallery-item:hover::after {
+            opacity: 1;
+        }
+        
+        .gallery-item:nth-child(1) { grid-column: span 2; grid-row: span 2; }
+        
+        /* ============================================
+           VENUE SECTION
+           ============================================ */
+        .venue-section {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            background: #0a0a0a;
+        }
+        
+        .venue-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 100px;
+            max-width: 1400px;
+            margin: 0 auto;
+            width: 100%;
+            align-items: center;
+        }
+        
+        .venue-text {
+            opacity: 0;
+        }
+        
+        .venue-address {
+            font-size: 1.1rem;
+            line-height: 2;
+            color: #888;
+            margin-bottom: 40px;
+        }
+        
+        .venue-btn {
+            display: inline-block;
+            padding: 18px 45px;
+            border: 1px solid #d4af37;
+            color: #d4af37;
+            text-decoration: none;
+            font-size: 0.85rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .venue-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: #d4af37;
+            transition: left 0.3s ease;
+            z-index: -1;
+        }
+        
+        .venue-btn:hover {
+            color: #0a0a0a;
+        }
+        
+        .venue-btn:hover::before {
+            left: 0;
+        }
+        
+        .venue-map {
+            aspect-ratio: 4/3;
+            background: #1a1a1a;
+            position: relative;
+            overflow: hidden;
+            opacity: 0;
+        }
+        
+        .venue-map iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+            filter: grayscale(1) invert(1);
+        }
+        
+        /* ============================================
+           GANESH SECTION
+           ============================================ */
+        .ganesh-section {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #0a0a0a 0%, #1a0a0a 50%, #0a0a0a 100%);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .ganesh-container {
+            text-align: center;
+            position: relative;
+            z-index: 10;
+        }
+        
+        .divine-glow {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 400px;
+            height: 400px;
+            transform: translate(-50%, -50%);
+            background: radial-gradient(circle, rgba(212, 175, 55, 0.4) 0%, rgba(139, 0, 0, 0.2) 40%, transparent 70%);
+            border-radius: 50%;
+            animation: divineGlow 3s ease-in-out infinite;
+            z-index: -1;
+        }
+        
+        @keyframes divineGlow {
+            0%, 100% { transform: translate(-50%, -50%) scale(0.8); opacity: 0.5; }
+            50% { transform: translate(-50%, -50%) scale(1.2); opacity: 1; }
+        }
+        
+        .god-figure {
+            position: relative;
+            margin-bottom: 30px;
+        }
+        
+        .god-figure img {
+            max-width: 200px;
+            height: auto;
+            filter: drop-shadow(0 0 30px rgba(212, 175, 55, 0.5));
+            animation: floatGanesh 4s ease-in-out infinite;
+        }
+        
+        @keyframes floatGanesh {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+        
+        .god-figure::before {
+            content: '✨';
+            position: absolute;
+            top: -10px;
+            right: -10px;
+            font-size: 1.5rem;
+            animation: sparkleRotate 2s ease-in-out infinite;
+        }
+        
+        .god-figure::after {
+            content: '✨';
+            position: absolute;
+            bottom: 20px;
+            left: -10px;
+            font-size: 1.2rem;
+            animation: sparkleRotate 2s ease-in-out infinite 0.5s;
+        }
+        
+        @keyframes sparkleRotate {
+            0%, 100% { opacity: 0; transform: scale(0.5) rotate(0deg); }
+            50% { opacity: 1; transform: scale(1) rotate(180deg); }
+        }
+        
+        .blessing-text {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            color: #d4af37;
+            letter-spacing: 3px;
+            margin-bottom: 50px;
+            text-shadow: 0 0 20px rgba(212, 175, 55, 0.5);
+        }
+        
+        .scroll-down-arrow {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .scroll-down-arrow span {
+            font-size: 0.75rem;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: #888;
+        }
+        
+        .arrow-line {
+            width: 1px;
+            height: 60px;
+            background: linear-gradient(to bottom, #d4af37, transparent);
+            animation: arrowPulse 2s ease-in-out infinite;
+        }
+        
+        @keyframes arrowPulse {
+            0%, 100% { transform: scaleY(1); opacity: 1; }
+            50% { transform: scaleY(0.5); opacity: 0.5; }
+        }
+        
+        /* ============================================
+           AUDIO PLAYER
+           ============================================ */
+        .audio-player {
+            position: fixed;
+            bottom: 30px;
+            left: 30px;
+            z-index: 1000;
+        }
+        
+        .audio-toggle {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 12px 20px;
+            background: linear-gradient(135deg, rgba(212, 175, 55, 0.9) 0%, rgba(139, 0, 0, 0.9) 100%);
+            border: none;
+            border-radius: 30px;
+            color: #fff;
+            font-size: 0.85rem;
+            cursor: pointer;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.3);
+            transition: all 0.3s ease;
+        }
+        
+        .audio-toggle:hover {
+            transform: scale(1.05);
+            box-shadow: 0 8px 30px rgba(212, 175, 55, 0.4);
+        }
+        
+        .audio-toggle.playing {
+            animation: audioPulse 1s ease-in-out infinite;
+        }
+        
+        @keyframes audioPulse {
+            0%, 100% { box-shadow: 0 5px 20px rgba(0, 0, 0, 0.3); }
+            50% { box-shadow: 0 5px 30px rgba(212, 175, 55, 0.6); }
+        }
+        
+        .audio-icon {
+            font-size: 1.2rem;
+        }
+        
+        /* ============================================
+           SCROLL UP BUTTON
+           ============================================ */
+        .scrollup {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, #d4af37 0%, #8b0000 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            text-decoration: none;
+            z-index: 1000;
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(20px);
+            transition: all 0.4s ease;
+            box-shadow: 0 5px 20px rgba(212, 175, 55, 0.4);
+        }
+        
+        .scrollup.visible {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+        
+        .scrollup:hover {
+            transform: translateY(-5px) scale(1.1);
+            box-shadow: 0 10px 30px rgba(212, 175, 55, 0.6);
+        }
+        
+        /* ============================================
+           FLOATING PETALS
+           ============================================ */
+        .floating-petals {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+            overflow: hidden;
+        }
+        
+        .petal {
+            position: absolute;
+            font-size: 1.5rem;
+            opacity: 0.6;
+            animation: fallPetal 10s linear infinite;
+        }
+        
+        @keyframes fallPetal {
+            0% { transform: translateY(-100px) rotate(0deg); opacity: 0; }
+            10% { opacity: 0.6; }
+            90% { opacity: 0.6; }
+            100% { transform: translateY(100vh) rotate(360deg); opacity: 0; }
+        }
+        
+        /* ============================================
+           FOOTER
+           ============================================ */
+        footer {
+            padding: 100px 60px;
+            text-align: center;
+            background: #050505;
+        }
+        
+        .footer-title {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2rem, 5vw, 4rem);
+            margin-bottom: 30px;
+        }
+        
+        .footer-text {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.3rem;
+            color: #888;
+            max-width: 600px;
+            margin: 0 auto 40px;
+        }
+        
+        .footer-hearts {
+            font-size: 2rem;
+            color: #d4af37;
+            letter-spacing: 20px;
+        }
+        
+        /* ============================================
+           RESPONSIVE
+           ============================================ */
+        @media (max-width: 1024px) {
+            section {
+                padding: 100px 40px;
+            }
+            
+            .couple-grid {
+                gap: 60px;
+            }
+            
+            .events-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .gallery-grid {
+                grid-template-columns: repeat(2, 1fr);
+                padding: 0 40px;
+            }
+            
+            .gallery-item:nth-child(1) {
+                grid-column: span 2;
+                grid-row: span 1;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            nav {
+                padding: 20px 30px;
+            }
+            
+            .nav-links {
+                display: none;
+            }
+            
+            section {
+                padding: 80px 25px;
+            }
+            
+            .couple-grid {
+                grid-template-columns: 1fr;
+                gap: 60px;
+            }
+            
+            .countdown-grid {
+                gap: 30px;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            .countdown-item {
+                width: 40%;
+            }
+            
+            .gallery-grid {
+                grid-template-columns: 1fr 1fr;
+                gap: 10px;
+                padding: 0 25px;
+            }
+            
+            .gallery-item:nth-child(1) {
+                grid-column: span 2;
+            }
+            
+            .venue-content {
+                grid-template-columns: 1fr;
+                gap: 50px;
+            }
+            
+            .cursor, .cursor-dot {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Custom Cursor -->
+    <div class="cursor"></div>
+    <div class="cursor-dot"></div>
+    
+    <!-- Progress Bar -->
+    <div class="progress-bar"></div>
+    
+    <!-- Navigation -->
+    <nav>
+        <div class="logo">V & J</div>
+        <ul class="nav-links">
+            <li><a href="#couple">The Couple</a></li>
+            <li><a href="#events">Events</a></li>
+            <li><a href="#gallery">Gallery</a></li>
+            <li><a href="#venue">Venue</a></li>
+        </ul>
+    </nav>
+    
+    <!-- Scroll Up Button -->
+    <a class="scrollup" href="javascript:void(0);" aria-label="Scroll to top"><i class="fa fa-chevron-up"></i></a>
+    
+    <!-- Audio Player -->
+    <div class="audio-player">
+        <button class="audio-toggle" id="audioToggle">
+            <span class="audio-icon">🎵</span>
+            <span class="audio-text">Play Music</span>
+        </button>
+        <audio id="weddingAudio" loop>
+            <source src="assets/audio/song.mp3" type="audio/mpeg">
+        </audio>
+    </div>
+    
+    <!-- Ganesh Header Section -->
+    <section class="ganesh-section">
+        <div class="ganesh-container">
+            <div class="divine-glow"></div>
+            <figure class="god-figure">
+                <img src="assets/images/gannu.png" alt="Lord Ganesh">
+            </figure>
+            <p class="blessing-text">|| श्री गणेशाय नमः ||</p>
+            <div class="scroll-down-arrow">
+                <span>Scroll Down</span>
+                <div class="arrow-line"></div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Hero Section (Fixed behind - revealed by scrolling) -->
+    <section class="hero">
+        <div class="hero-bg"></div>
+        <div class="hero-overlay"></div>
+        <div class="floating-element float-1"></div>
+        <div class="floating-element float-2"></div>
+        
+        <div class="hero-content">
+            <p class="hero-subtitle">We're Getting Married</p>
+            
+            <h1 class="hero-names">
+                <span class="name groom-name">Venkat</span>
+                <span class="name-ampersand">&</span>
+                <span class="name bride-name">Jahnavi</span>
+            </h1>
+            
+            <p class="hero-date">01 • April • 2026</p>
+        </div>
+        
+        <div class="scroll-indicator">
+            <span>Scroll</span>
+            <div class="scroll-line"></div>
+        </div>
+    </section>
+    
+    <!-- Hero Spacer (pushes content down to reveal fixed hero) -->
+    <div class="hero-spacer"></div>
+    
+    <!-- Couple Section -->
+    <section id="couple" class="couple-section">
+        <div class="couple-grid">
+            <div class="couple-card" data-speed="0.8">
+                <div class="couple-image">
+                    <div class="couple-image-reveal"></div>
+                    <img src="assets/images/groom22.jpg" alt="Groom">
+                </div>
+                <h3 class="couple-name">Venkat</h3>
+                <p class="couple-role">The Groom</p>
+                <p class="couple-parents">S/o Sanika Ramarao & Bramarambha</p>
+            </div>
+            
+            <div class="couple-card" data-speed="1.2">
+                <div class="couple-image">
+                    <div class="couple-image-reveal"></div>
+                    <img src="assets/images/bride22.JPG" alt="Bride">
+                </div>
+                <h3 class="couple-name">Jahnavi</h3>
+                <p class="couple-role">The Bride</p>
+                <p class="couple-parents">D/o Yallamandala Venu Babu & Seetharavamma</p>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Events Section -->
+    <section id="events" class="events-section">
+        <div class="section-label">Celebrations</div>
+        <h2 class="section-title">
+            <span class="word"><span>Wedding</span></span>
+            <span class="word"><span>Events</span></span>
+        </h2>
+        
+        <div class="events-timeline">
+            <div class="event-card" data-event="haldi">
+                <div class="event-number">01</div>
+                <div class="event-content">
+                    <h3 class="event-name">Haldi Ceremony</h3>
+                    <p class="event-date">31st March, 2026</p>
+                    <p class="event-time">Morning Muhurat</p>
+                    <p class="event-venue">Lachannagudipudi, Tadikonda<br>Guntur, Andhra Pradesh</p>
+                </div>
+                <div class="event-decoration"></div>
+            </div>
+            
+            <div class="event-card" data-event="wedding">
+                <div class="event-number">02</div>
+                <div class="event-content">
+                    <h3 class="event-name">Wedding Ceremony</h3>
+                    <p class="event-date">1st April, 2026</p>
+                    <p class="event-time">Auspicious Muhurat</p>
+                    <p class="event-venue">Lachannagudipudi, Tadikonda<br>Guntur, Andhra Pradesh</p>
+                </div>
+                <div class="event-decoration"></div>
+            </div>
+            
+            <div class="event-card" data-event="vratham">
+                <div class="event-number">03</div>
+                <div class="event-content">
+                    <h3 class="event-name"> Vratham</h3>
+                    <p class="event-date">3rd April, 2026</p>
+                    <p class="event-time">Morning</p>
+                    <p class="event-venue">Lachannagudipudi, Tadikonda<br>Guntur, Andhra Pradesh</p>
+                </div>
+                <div class="event-decoration"></div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Traveling Flower -->
+    <div class="traveling-flower" id="travelingFlower">🌸</div>
+    
+    <!-- Calendar Section -->
+    <section class="calendar-section">
+        <div class="section-label">Save The Date</div>
+        <h2 class="section-title">
+            <span class="word"><span>April 1st, 2026</span></span>
+        </h2>
+        
+        <!-- Calendar -->
+        <div class="calendar-wrapper">
+            <div class="calendar">
+                <div class="calendar-header">
+                    <span class="calendar-month">April</span>
+                    <span class="calendar-year">2026</span>
+                </div>
+                <div class="calendar-days-header">
+                    <span>Sun</span>
+                    <span>Mon</span>
+                    <span>Tue</span>
+                    <span>Wed</span>
+                    <span>Thu</span>
+                    <span>Fri</span>
+                    <span>Sat</span>
+                </div>
+                <div class="calendar-grid">
+                    <span class="empty"></span>
+                    <span class="empty"></span>
+                    <span class="empty"></span>
+                    <span class="day special-day" data-day="1">1</span>
+                    <span class="day">2</span>
+                    <span class="day">3</span>
+                    <span class="day">4</span>
+                    <span class="day">5</span>
+                    <span class="day">6</span>
+                    <span class="day">7</span>
+                    <span class="day">8</span>
+                    <span class="day">9</span>
+                    <span class="day">10</span>
+                    <span class="day">11</span>
+                    <span class="day">12</span>
+                    <span class="day">13</span>
+                    <span class="day">14</span>
+                    <span class="day">15</span>
+                    <span class="day">16</span>
+                    <span class="day">17</span>
+                    <span class="day">18</span>
+                    <span class="day">19</span>
+                    <span class="day">20</span>
+                    <span class="day">21</span>
+                    <span class="day">22</span>
+                    <span class="day">23</span>
+                    <span class="day">24</span>
+                    <span class="day">25</span>
+                    <span class="day">26</span>
+                    <span class="day">27</span>
+                    <span class="day">28</span>
+                    <span class="day">29</span>
+                    <span class="day">30</span>
+                </div>
+                <div class="calendar-footer">
+                    <span class="wedding-text">Our Wedding Day 💒</span>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Gallery Section -->
+    <!-- <section id="gallery" class="gallery-section">
+        <div class="gallery-header">
+            <div class="section-label">Our Moments</div>
+            <h2 class="section-title">
+                <span class="word"><span>Photo</span></span>
+                <span class="word"><span>Gallery</span></span>
+            </h2>
+        </div>
+        
+        <div class="gallery-grid">
+            <div class="gallery-item">
+                <img src="assets/images/gallery/1.jpg" alt="Gallery 1">
+            </div>
+            <div class="gallery-item">
+                <img src="assets/images/gallery/2.jpg" alt="Gallery 2">
+            </div>
+            <div class="gallery-item">
+                <img src="assets/images/gallery/3.jpg" alt="Gallery 3">
+            </div>
+            <div class="gallery-item">
+                <img src="assets/images/gallery/4.jpg" alt="Gallery 4">
+            </div>
+            <div class="gallery-item">
+                <img src="assets/images/gallery/5.jpg" alt="Gallery 5">
+            </div>
+            <div class="gallery-item">
+                <img src="assets/images/gallery/6.jpg" alt="Gallery 6">
+            </div>
+        </div>
+    </section>
+     -->
+    <!-- Venue Section -->
+    <section id="venue" class="venue-section">
+        <div class="venue-content">
+            <div class="venue-text">
+                <div class="section-label">Location</div>
+                <h2 class="section-title">
+                    <span class="word"><span>Wedding</span></span>
+                    <span class="word"><span>Venue</span></span>
+                </h2>
+                <p class="venue-address">
+                    Lachannagudipudi<br>
+                    Tadikonda, Guntur<br>
+                    Andhra Pradesh
+                </p>
+                <a href="https://www.google.com/maps/search/Lachannagudipudi+Tadikonda+Guntur+Andhra+Pradesh" target="_blank" class="venue-btn">Get Directions</a>
+            </div>
+            
+            <div class="venue-map">
+                <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d15298.5!2d80.4!3d16.4!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3a4a0!2sLachannagudipudi%2C+Andhra+Pradesh!5e0!3m2!1sen!2sin!4v1" allowfullscreen="" loading="lazy"></iframe>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Footer -->
+    <footer>
+        <h2 class="footer-title">See You There!</h2>
+        <p class="footer-text">We can't wait to celebrate our special day with you. Your presence will make our wedding complete.</p>
+        <div class="footer-hearts">♥ ♥ ♥</div>
+    </footer>
+    
+    <!-- GSAP Animations -->
+    <script>
+        // Register plugins
+        gsap.registerPlugin(ScrollTrigger);
+        
+        // ============================================
+        // CUSTOM CURSOR
+        // ============================================
+        const cursor = document.querySelector('.cursor');
+        const cursorDot = document.querySelector('.cursor-dot');
+        
+        if (window.innerWidth > 768) {
+            document.addEventListener('mousemove', (e) => {
+                gsap.to(cursor, {
+                    x: e.clientX - 10,
+                    y: e.clientY - 10,
+                    duration: 0.3
+                });
+                gsap.to(cursorDot, {
+                    x: e.clientX - 2.5,
+                    y: e.clientY - 2.5,
+                    duration: 0.1
+                });
+            });
+            
+            // Cursor hover effect
+            document.querySelectorAll('a, button').forEach(el => {
+                el.addEventListener('mouseenter', () => {
+                    gsap.to(cursor, { scale: 2, opacity: 0.5 });
+                });
+                el.addEventListener('mouseleave', () => {
+                    gsap.to(cursor, { scale: 1, opacity: 1 });
+                });
+            });
+        }
+        
+        // ============================================
+        // SCROLL PROGRESS BAR
+        // ============================================
+        gsap.to('.progress-bar', {
+            width: '100%',
+            ease: 'none',
+            scrollTrigger: {
+                trigger: document.body,
+                start: 'top top',
+                end: 'bottom bottom',
+                scrub: 0.3
+            }
+        });
+        
+        // ============================================
+        // PARALLAX REVEAL - Ganesh scrolls up to reveal Hero
+        // ============================================
+        
+        // Ganesh section scrolls up slower (parallax effect)
+        gsap.to('.ganesh-section', {
+            yPercent: -30,
+            ease: 'none',
+            scrollTrigger: {
+                trigger: '.ganesh-section',
+                start: 'top top',
+                end: 'bottom top',
+                scrub: 0.5
+            }
+        });
+        
+        // Hero content fades in as Ganesh scrolls away
+        gsap.fromTo('.hero-content', 
+            { opacity: 0, scale: 0.9 },
+            {
+                opacity: 1,
+                scale: 1,
+                ease: 'power2.out',
+                scrollTrigger: {
+                    trigger: '.ganesh-section',
+                    start: 'center top',
+                    end: 'bottom top',
+                    scrub: 0.8
+                }
+            }
+        );
+        
+        // ============================================
+        // COUPLE SECTION - PARALLAX ANIMATIONS
+        // ============================================
+        const coupleCards = document.querySelectorAll('.couple-card');
+        
+        coupleCards.forEach((card, index) => {
+            const reveal = card.querySelector('.couple-image-reveal');
+            
+            gsap.set(card, { opacity: 0, y: 40 });
+            
+            ScrollTrigger.create({
+                trigger: card,
+                start: 'top 85%',
+                onEnter: () => {
+                    gsap.to(card, {
+                        opacity: 1,
+                        y: 0,
+                        duration: 0.5,
+                        delay: index * 0.1,
+                        ease: 'power2.out'
+                    });
+                    if (reveal) {
+                        gsap.to(reveal, {
+                            scaleY: 0,
+                            duration: 0.5,
+                            delay: index * 0.1 + 0.2,
+                            ease: 'power2.inOut'
+                        });
+                    }
+                },
+                once: true
+            });
+        });
+        
+        // ============================================
+        // SECTION LABELS & TITLES
+        // ============================================
+        document.querySelectorAll('.section-label').forEach(label => {
+            gsap.set(label, { opacity: 0, y: 20 });
+            ScrollTrigger.create({
+                trigger: label,
+                start: 'top 90%',
+                onEnter: () => gsap.to(label, { opacity: 1, y: 0, duration: 0.4 }),
+                once: true
+            });
+        });
+        
+        document.querySelectorAll('.section-title .word span').forEach(word => {
+            gsap.set(word, { y: '100%' });
+            ScrollTrigger.create({
+                trigger: word.closest('.section-title'),
+                start: 'top 90%',
+                onEnter: () => gsap.to(word, { y: 0, duration: 0.5 }),
+                once: true
+            });
+        });
+        
+        // Event cards - Timeline slide-in animation
+        document.querySelectorAll('.event-card').forEach((card, i) => {
+            const content = card.querySelector('.event-content');
+            const number = card.querySelector('.event-number');
+            
+            gsap.set(card, { opacity: 0, x: -50 });
+            gsap.set(content, { opacity: 0, x: 30 });
+            
+            ScrollTrigger.create({
+                trigger: card,
+                start: 'top 85%',
+                onEnter: () => {
+                    // Number slides in first
+                    gsap.to(card, { 
+                        opacity: 1, 
+                        x: 0, 
+                        duration: 0.6, 
+                        delay: i * 0.2,
+                        ease: 'power3.out'
+                    });
+                    // Content slides in with bounce
+                    gsap.to(content, { 
+                        opacity: 1, 
+                        x: 0, 
+                        duration: 0.6, 
+                        delay: i * 0.2 + 0.2,
+                        ease: 'back.out(1.2)'
+                    });
+                },
+                once: true
+            });
+        });
+        
+        // ============================================
+        // CALENDAR - Simple animation
+        // ============================================
+        const calendar = document.querySelector('.calendar');
+        const specialDay = document.querySelector('.special-day');
+        const travelingFlower = document.getElementById('travelingFlower');
+        
+        // Hide flower initially
+        if (travelingFlower) gsap.set(travelingFlower, { opacity: 0 });
+        
+        if (calendar) {
+            gsap.set(calendar, { opacity: 0, y: 30 });
+            
+            ScrollTrigger.create({
+                trigger: '.calendar-section',
+                start: 'top 80%',
+                onEnter: () => {
+                    gsap.to(calendar, { opacity: 1, y: 0, duration: 0.5 });
+                    if (specialDay) {
+                        gsap.to(specialDay, { 
+                            scale: 1.2, 
+                            duration: 0.3, 
+                            delay: 0.5,
+                            onComplete: () => {
+                                gsap.to(specialDay, { scale: 1, duration: 0.2 });
+                                specialDay.classList.add('shine');
+                            }
+                        });
+                    }
+                },
+                once: true
+            });
+        }
+        
+        // ============================================
+        // VENUE SECTION - Simple fade
+        // ============================================
+        const venueText = document.querySelector('.venue-text');
+        const venueMap = document.querySelector('.venue-map');
+        
+        if (venueText) gsap.set(venueText, { opacity: 0, y: 30 });
+        if (venueMap) gsap.set(venueMap, { opacity: 0, y: 30 });
+        
+        ScrollTrigger.create({
+            trigger: '.venue-section',
+            start: 'top 85%',
+            onEnter: () => {
+                if (venueText) gsap.to(venueText, { opacity: 1, y: 0, duration: 0.5 });
+                if (venueMap) gsap.to(venueMap, { opacity: 1, y: 0, duration: 0.5, delay: 0.1 });
+            },
+            once: true
+        });
+        
+        // ============================================
+        // SMOOTH SCROLL FOR NAV LINKS
+        // ============================================
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    gsap.to(window, {
+                        scrollTo: target,
+                        duration: 1.5,
+                        ease: 'power3.inOut'
+                    });
+                }
+            });
+        });
+        
+        // ============================================
+        // GANESH SECTION ANIMATION + PARALLAX
+        // ============================================
+        const ganeshSection = document.querySelector('.ganesh-section');
+        const godFigure = document.querySelector('.god-figure');
+        const blessingText = document.querySelector('.blessing-text');
+        const scrollDownArrow = document.querySelector('.scroll-down-arrow');
+        const heroSection = document.querySelector('.hero');
+        
+        if (ganeshSection) {
+            // Initial states
+            gsap.set(godFigure, { opacity: 0, scale: 0.5, rotationY: -30 });
+            gsap.set(blessingText, { opacity: 0, y: 30 });
+            gsap.set(scrollDownArrow, { opacity: 0, y: -20 });
+            
+            // Entrance timeline
+            const ganeshTl = gsap.timeline({ delay: 0.3 });
+            
+            ganeshTl
+                .to(godFigure, {
+                    opacity: 1,
+                    scale: 1,
+                    rotationY: 0,
+                    duration: 1.5,
+                    ease: 'power4.out'
+                })
+                .to(blessingText, {
+                    opacity: 1,
+                    y: 0,
+                    duration: 1,
+                    ease: 'power3.out'
+                }, '-=0.8')
+                .to(scrollDownArrow, {
+                    opacity: 1,
+                    y: 0,
+                    duration: 0.8,
+                    ease: 'bounce.out'
+                }, '-=0.5');
+            
+            // Parallax - Ganesh fades out as you scroll
+            gsap.to(ganeshSection, {
+                opacity: 0,
+                yPercent: -30,
+                ease: 'none',
+                scrollTrigger: {
+                    trigger: ganeshSection,
+                    start: 'top top',
+                    end: 'bottom top',
+                    scrub: 1
+                }
+            });
+        }
+        
+        // Hero parallax - names appear as you scroll past Ganesh
+        if (heroSection) {
+            gsap.to('.hero-content', {
+                yPercent: -20,
+                ease: 'none',
+                scrollTrigger: {
+                    trigger: heroSection,
+                    start: 'top bottom',
+                    end: 'bottom top',
+                    scrub: 1
+                }
+            });
+        }
+        
+        // ============================================
+        // SCROLL UP BUTTON
+        // ============================================
+        const scrollUpBtn = document.querySelector('.scrollup');
+        if (scrollUpBtn) {
+            window.addEventListener('scroll', () => {
+                if (window.scrollY > 400) {
+                    scrollUpBtn.classList.add('visible');
+                } else {
+                    scrollUpBtn.classList.remove('visible');
+                }
+            });
+            
+            scrollUpBtn.addEventListener('click', (e) => {
+                e.preventDefault();
+                gsap.to(window, {
+                    scrollTo: { y: 0 },
+                    duration: 1.5,
+                    ease: 'power3.inOut'
+                });
+            });
+        }
+        
+        // ============================================
+        // AUDIO PLAYER
+        // ============================================
+        const audioToggle = document.getElementById('audioToggle');
+        const weddingAudio = document.getElementById('weddingAudio');
+        
+        if (audioToggle && weddingAudio) {
+            let isPlaying = false;
+            
+            audioToggle.addEventListener('click', () => {
+                if (isPlaying) {
+                    weddingAudio.pause();
+                    audioToggle.classList.remove('playing');
+                    audioToggle.querySelector('.audio-text').textContent = 'Play Music';
+                    audioToggle.querySelector('.audio-icon').textContent = '🎵';
+                } else {
+                    weddingAudio.play();
+                    audioToggle.classList.add('playing');
+                    audioToggle.querySelector('.audio-text').textContent = 'Pause';
+                    audioToggle.querySelector('.audio-icon').textContent = '🎶';
+                }
+                isPlaying = !isPlaying;
+            });
+        }
+        
+        // ============================================
+        // FLOATING PETALS
+        // ============================================
+        function createFloatingPetals() {
+            const petalsContainer = document.createElement('div');
+            petalsContainer.className = 'floating-petals';
+            document.body.appendChild(petalsContainer);
+            
+            const petalEmojis = ['🌸', '🌺', '💐', '🪷', '✨', '💫'];
+            const isMobile = window.innerWidth <= 768;
+            const petalCount = isMobile ? 8 : 15;
+            
+            for (let i = 0; i < petalCount; i++) {
+                const petal = document.createElement('div');
+                petal.className = 'petal';
+                petal.textContent = petalEmojis[Math.floor(Math.random() * petalEmojis.length)];
+                petal.style.left = Math.random() * 100 + '%';
+                petal.style.animationDelay = Math.random() * 10 + 's';
+                petal.style.animationDuration = (8 + Math.random() * 6) + 's';
+                petalsContainer.appendChild(petal);
+            }
+        }
+        
+        setTimeout(createFloatingPetals, 2000);
+        
+        console.log('✨ Cinematic Wedding Invitation Loaded');
+    </script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollToPlugin.min.js"></script>
+</body>
+</html>

@@ -1,0 +1,319 @@
+/* ============================================
+   PROFESSIONAL ANIMATIONS CSS
+   Inspired by ikilledacactus.com
+   Clean | Minimal | Elegant
+   ============================================ */
+
+/* ============================================
+   CSS VARIABLES
+   ============================================ */
+:root {
+    --ease-smooth: cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+    --duration-fast: 0.3s;
+    --duration-normal: 0.5s;
+    --duration-slow: 0.8s;
+    --gold: #eda613;
+    --red: #de2828;
+    --gold-glow: rgba(237, 166, 19, 0.5);
+    --red-glow: rgba(222, 40, 40, 0.4);
+}
+
+/* ============================================
+   HEADER SECTION - GANESH THEME
+   ============================================ */
+#header {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+}
+
+#header::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(ellipse at center, rgba(237, 166, 19, 0.1) 0%, transparent 70%);
+    pointer-events: none;
+    animation: pulseBackground 4s ease-in-out infinite;
+}
+
+@keyframes pulseBackground {
+    0%, 100% { opacity: 0.5; transform: scale(1); }
+    50% { opacity: 1; transform: scale(1.1); }
+}
+
+/* God Figure - Ganesh */
+figure.god {
+    position: relative;
+    z-index: 10;
+}
+
+figure.god::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 200%;
+    height: 200%;
+    transform: translate(-50%, -50%);
+    background: radial-gradient(circle, var(--gold-glow) 0%, transparent 60%);
+    opacity: 0;
+    animation: divineGlow 3s ease-in-out infinite;
+    pointer-events: none;
+    z-index: -1;
+}
+
+@keyframes divineGlow {
+    0%, 100% { opacity: 0.3; transform: translate(-50%, -50%) scale(0.8); }
+    50% { opacity: 0.8; transform: translate(-50%, -50%) scale(1.2); }
+}
+
+figure.god img {
+    filter: drop-shadow(0 0 20px var(--gold-glow));
+    animation: gentleFloat 4s ease-in-out infinite;
+}
+
+@keyframes gentleFloat {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-15px); }
+}
+
+/* Decorative particles around Ganesh */
+figure.god::after {
+    content: '✨';
+    position: absolute;
+    top: -20px;
+    right: -20px;
+    font-size: 1.5rem;
+    animation: sparkle 2s ease-in-out infinite;
+}
+
+@keyframes sparkle {
+    0%, 100% { opacity: 0; transform: scale(0.5) rotate(0deg); }
+    50% { opacity: 1; transform: scale(1) rotate(180deg); }
+}
+
+/* Down Arrow Animation */
+.top_arrow {
+    margin-top: 30px;
+}
+
+.top_arrow a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 50px;
+    height: 50px;
+    border: 2px solid var(--gold);
+    border-radius: 50%;
+    color: var(--gold);
+    text-decoration: none;
+    animation: bounceArrow 2s ease-in-out infinite;
+    transition: all 0.3s ease;
+}
+
+.top_arrow a:hover {
+    background: var(--gold);
+    color: #fff;
+    box-shadow: 0 0 20px var(--gold-glow);
+}
+
+@keyframes bounceArrow {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(10px); }
+}
+
+/* ============================================
+   AUDIO PLAYER - STYLED
+   ============================================ */
+.repro {
+    position: fixed;
+    bottom: 20px;
+    left: 20px;
+    z-index: 1000;
+    background: linear-gradient(135deg, rgba(237, 166, 19, 0.9) 0%, rgba(222, 40, 40, 0.9) 100%);
+    padding: 10px 15px;
+    border-radius: 30px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.3);
+    backdrop-filter: blur(10px);
+    animation: slideInAudio 1s ease-out 0.5s both;
+}
+
+@keyframes slideInAudio {
+    from {
+        opacity: 0;
+        transform: translateX(-100px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+.repro audio {
+    width: 200px;
+    height: 35px;
+    border-radius: 20px;
+}
+
+.repro audio::-webkit-media-controls-panel {
+    background: transparent;
+}
+
+/* ============================================
+   SCROLL UP BUTTON
+   ============================================ */
+.scrollup {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    width: 50px;
+    height: 50px;
+    background: linear-gradient(135deg, var(--gold) 0%, var(--red) 100%);
+    border-radius: 50%;
+    display: flex !important;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    text-decoration: none;
+    z-index: 1000;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(20px);
+    transition: all 0.4s ease;
+    box-shadow: 0 5px 20px rgba(237, 166, 19, 0.4);
+}
+
+.scrollup.visible {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+.scrollup:hover {
+    transform: translateY(-5px) scale(1.1);
+    box-shadow: 0 10px 30px rgba(237, 166, 19, 0.6);
+}
+
+.scrollup i {
+    font-size: 1.2rem;
+    animation: pulseUp 1.5s ease-in-out infinite;
+}
+
+@keyframes pulseUp {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-3px); }
+}
+
+/* ============================================
+   FLOATING DECORATIONS
+   ============================================ */
+.floating-petals {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 0;
+    overflow: hidden;
+}
+
+.petal {
+    position: absolute;
+    font-size: 1.5rem;
+    opacity: 0.6;
+    animation: fallPetal 10s linear infinite;
+}
+
+@keyframes fallPetal {
+    0% {
+        transform: translateY(-100px) rotate(0deg);
+        opacity: 0;
+    }
+    10% {
+        opacity: 0.6;
+    }
+    90% {
+        opacity: 0.6;
+    }
+    100% {
+        transform: translateY(100vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+/* ============================================
+   SMOOTH SCROLL
+   ============================================ */
+html {
+    scroll-behavior: smooth;
+}
+
+/* ============================================
+   CLEAN TRANSITIONS
+   ============================================ */
+figure.groom,
+figure.rituals,
+.mainimg {
+    transition: transform var(--duration-normal) var(--ease-smooth);
+}
+
+.gallery-wrap li {
+    overflow: hidden;
+}
+
+.gallery-wrap li img {
+    transition: transform var(--duration-normal) var(--ease-smooth);
+}
+
+.sbox {
+    transition: transform var(--duration-fast) var(--ease-smooth);
+}
+
+.timer ul li {
+    transition: transform var(--duration-fast) var(--ease-smooth);
+}
+
+/* ============================================
+   NAVIGATION
+   ============================================ */
+.navmenu li a {
+    transition: color var(--duration-fast) ease;
+}
+
+.navmenu li a:hover {
+    color: #fff;
+}
+
+/* ============================================
+   MOBILE OPTIMIZATIONS
+   ============================================ */
+@media (max-width: 768px) {
+    /* Disable hover effects on mobile */
+    figure.groom:hover,
+    figure.rituals:hover,
+    .gallery-wrap li:hover img,
+    .sbox:hover {
+        transform: none;
+    }
+}
+
+/* ============================================
+   REDUCED MOTION PREFERENCES
+   ============================================ */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
