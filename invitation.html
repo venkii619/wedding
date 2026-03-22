@@ -1382,7 +1382,7 @@
     
     <!-- Navigation -->
     <nav>
-        <div class="logo">V & J</div>
+        <div class="logo">VJ</div>
         <ul class="nav-links">
             <li><a href="#couple">The Couple</a></li>
             <li><a href="#events">Events</a></li>
@@ -1400,7 +1400,9 @@
             <span class="audio-icon">🎵</span>
             <span class="audio-text">Play Music</span>
         </button>
-        <audio id="weddingAudio" loop>
+    </div>
+    <div class="repro" style="display:none;">
+        <audio id="weddingAudio" autoplay loop muted>
             <source src="assets/audio/song.mp3" type="audio/mpeg">
         </audio>
     </div>
@@ -1980,7 +1982,7 @@
         }
         
         // ============================================
-        // AUDIO PLAYER
+        // AUDIO PLAYER - Muted autoplay, unmute on interaction
         // ============================================
         const audioToggle = document.getElementById('audioToggle');
         const weddingAudio = document.getElementById('weddingAudio');
@@ -1988,19 +1990,45 @@
         if (audioToggle && weddingAudio) {
             let isPlaying = false;
             
-            audioToggle.addEventListener('click', () => {
-                if (isPlaying) {
-                    weddingAudio.pause();
-                    audioToggle.classList.remove('playing');
-                    audioToggle.querySelector('.audio-text').textContent = 'Play Music';
-                    audioToggle.querySelector('.audio-icon').textContent = '🎵';
-                } else {
-                    weddingAudio.play();
+            function updateUI(playing) {
+                isPlaying = playing;
+                if (playing) {
                     audioToggle.classList.add('playing');
                     audioToggle.querySelector('.audio-text').textContent = 'Pause';
                     audioToggle.querySelector('.audio-icon').textContent = '🎶';
+                } else {
+                    audioToggle.classList.remove('playing');
+                    audioToggle.querySelector('.audio-text').textContent = 'Play Music';
+                    audioToggle.querySelector('.audio-icon').textContent = '🎵';
                 }
-                isPlaying = !isPlaying;
+            }
+            
+            // Audio starts muted (autoplay works), unmute on first interaction
+            weddingAudio.volume = 0.7;
+            
+            function unmuteAndPlay() {
+                weddingAudio.muted = false;
+                weddingAudio.play().then(() => {
+                    updateUI(true);
+                }).catch(() => {});
+            }
+            
+            // Unmute on any user interaction
+            document.addEventListener('click', unmuteAndPlay, { once: true });
+            document.addEventListener('touchstart', unmuteAndPlay, { once: true });
+            document.addEventListener('scroll', unmuteAndPlay, { once: true });
+            document.addEventListener('keydown', unmuteAndPlay, { once: true });
+            
+            // Toggle button
+            audioToggle.addEventListener('click', (e) => {
+                e.stopPropagation();
+                weddingAudio.muted = false;
+                if (isPlaying) {
+                    weddingAudio.pause();
+                    updateUI(false);
+                } else {
+                    weddingAudio.play().then(() => updateUI(true));
+                }
             });
         }
         
